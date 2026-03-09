@@ -1,0 +1,20 @@
+{
+    "rules": [
+        {
+            "id": "AS0084",
+            "action": "Hidden",
+            "justification": "Hides the 'Id Range 50000 is not valid for Appsource' error, as we want to enforce Appsource rules for customer extensions aswell."
+        },
+        {
+            "id": "AA0072",
+            "action": "Hidden",
+            "justification": "Hides the 'Variable name must be suffixed with object type or name' warning, as this style of variable names would clutter the source code too much."
+        },
+        {
+            "id": "AS0092",
+            "action": "Hidden"
+        }
+    ],
+    "name": "BEYONDIT GmbH",
+    "description": "Ruleset."
+}

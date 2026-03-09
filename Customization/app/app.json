@@ -1,0 +1,46 @@
+{
+  "id": "b2d4f6a8-1c3e-5d7f-9b1d-3e5f7a9c1b3d",
+  "name": "Beyond Cues X Subscription Billing",
+  "publisher": "BEYONDIT GmbH",
+  "version": "2026.2.0.1",
+  "brief": "Beyond Cues bridge for Subscription Billing KPIs",
+  "description": "Provides Churn Rate, ARPU, MRR, and ARR cues for BeyondCues using Microsoft Subscription Billing data.",
+  "privacyStatement": "https://beyondit.gmbh/en/privacy-policy",
+  "EULA": "https://beyondit.gmbh/en/general-terms-and-conditions",
+  "help": "https://docs.beyond365.de/en-US/cues/preface/preface.html",
+  "url": "https://www.beyondit.gmbh",
+  "logo": "",
+  "dependencies": [
+    {
+      "id": "98fcfe84-9b76-4f8e-81a3-77d85907bdd2",
+      "name": "BeyondCues",
+      "publisher": "BEYONDIT GmbH",
+      "version": "2026.2.0.0"
+    },
+    {
+      "id": "3099ffc7-4cf7-4df6-9b96-7e4bc2bb587c",
+      "name": "Subscription Billing",
+      "publisher": "Microsoft",
+      "version": "25.0.0.0"
+    }
+  ],
+  "screenshots": [],
+  "platform": "26.0.0.0",
+  "application": "26.0.0.0",
+  "idRanges": [
+    {
+      "from": 54120,
+      "to": 54129
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": false,
+    "allowDownloadingSource": false,
+    "includeSourceInSymbolFile": false
+  },
+  "features": [
+    "TranslationFile",
+    "NoImplicitWith"
+  ],
+  "runtime": "14.0"
+}
