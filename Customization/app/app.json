@@ -2,7 +2,7 @@
   "id": "b2d4f6a8-1c3e-5d7f-9b1d-3e5f7a9c1b3d",
   "name": "Beyond Cues X Subscription Billing",
   "publisher": "BEYONDIT GmbH",
-  "version": "2026.2.0.1",
+  "version": "2026.2.0.2",
   "brief": "Beyond Cues bridge for Subscription Billing KPIs",
   "description": "Provides Churn Rate, ARPU, MRR, and ARR cues for BeyondCues using Microsoft Subscription Billing data.",
   "privacyStatement": "https://beyondit.gmbh/en/privacy-policy",

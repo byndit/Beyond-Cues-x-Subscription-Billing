@@ -25,8 +25,44 @@ codeunit 54124 "PTE KPI Calc."
     end;
 
     procedure CalcARR(): Decimal
+    var
+        CustContractLine: Record "Cust. Sub. Contract Line";
+        SubscriptionLine: Record "Subscription Line";
+        MonthStart: Date;
+        MonthEnd: Date;
+        TotalARR: Decimal;
+        MonthlyAmt: Decimal;
+        CurrentYear: Integer;
+        MonthIdx: Integer;
     begin
-        exit(Round(CalcMRR() * 12, 0.01));
+        CurrentYear := Date2DMY(WorkDate(), 3);
+
+        CustContractLine.SetFilter("Subscription Line Entry No.", '<>%1', 0);
+        if CustContractLine.FindSet() then
+            repeat
+                if SubscriptionLine.Get(CustContractLine."Subscription Line Entry No.") then
+                    if SubscriptionLine.Partner = SubscriptionLine.Partner::Customer then begin
+                        MonthlyAmt := CalcMonthlyAmount(SubscriptionLine."Amount (LCY)", SubscriptionLine."Billing Base Period", SubscriptionLine."Subscription Line Start Date");
+                        if SubscriptionLine.Discount then
+                            MonthlyAmt := -MonthlyAmt;
+                        for MonthIdx := 1 to 12 do begin
+                            MonthStart := DMY2Date(1, MonthIdx, CurrentYear);
+                            MonthEnd := CalcDate('<CM>', MonthStart);
+                            if IsSubscriptionLineActiveInPeriod(SubscriptionLine, MonthStart, MonthEnd) then
+                                TotalARR += MonthlyAmt;
+                        end;
+                    end;
+            until CustContractLine.Next() = 0;
+        exit(Round(TotalARR, 0.01));
+    end;
+
+    local procedure IsSubscriptionLineActiveInPeriod(SubscriptionLine: Record "Subscription Line"; PeriodStart: Date; PeriodEnd: Date): Boolean
+    begin
+        if SubscriptionLine."Subscription Line Start Date" > PeriodEnd then
+            exit(false);
+        if (SubscriptionLine."Subscription Line End Date" <> 0D) and (SubscriptionLine."Subscription Line End Date" < PeriodStart) then
+            exit(false);
+        exit(true);
     end;
 
     procedure CalcARPU(): Decimal
